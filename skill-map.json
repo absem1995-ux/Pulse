@@ -1,0 +1,132 @@
+{
+  "skillMap": {
+    "version": "1.0.0",
+    "orchestrator": "pulse-orchestrator.js",
+    "skills": {
+      "task": {
+        "id": "task-skill",
+        "name": "Task Management",
+        "description": "Create, track, and complete tasks with AI prioritization",
+        "script": "skills/task/index.js",
+        "enabled": true,
+        "dependencies": [],
+        "triggers": ["manual", "email", "calendar", "crm"],
+        "events": {
+          "emits": ["task.created", "task.completed", "task.overdue"],
+          "consumes": []
+        }
+      },
+      "calendar": {
+        "id": "calendar-skill",
+        "name": "Calendar & Scheduling",
+        "description": "Manage events, meetings, and smart scheduling",
+        "script": "skills/calendar/index.js",
+        "enabled": true,
+        "dependencies": ["task"],
+        "triggers": ["manual", "email", "crm"],
+        "events": {
+          "emits": ["event.created", "event.reminder", "event.conflict"],
+          "consumes": ["task.created"]
+        }
+      },
+      "email": {
+        "id": "email-skill",
+        "name": "Email Management",
+        "description": "Triage, categorize, and draft email responses",
+        "script": "skills/email/index.js",
+        "enabled": true,
+        "dependencies": ["task", "calendar"],
+        "triggers": ["manual", "schedule"],
+        "events": {
+          "emits": ["email.triage", "email.draft", "email.requires_action"],
+          "consumes": ["task.created"]
+        }
+      },
+      "notes": {
+        "id": "notes-skill",
+        "name": "Notes & Documents",
+        "description": "Meeting notes, document storage, and search",
+        "script": "skills/notes/index.js",
+        "enabled": true,
+        "dependencies": ["task", "calendar"],
+        "triggers": ["manual", "calendar"],
+        "events": {
+          "emits": ["note.created", "note.linked"],
+          "consumes": ["event.created"]
+        }
+      },
+      "crm": {
+        "id": "crm-skill",
+        "name": "Lead CRM",
+        "description": "Track leads through pipeline stages",
+        "script": "skills/crm/index.js",
+        "enabled": true,
+        "dependencies": ["task", "email"],
+        "triggers": ["manual", "email"],
+        "events": {
+          "emits": ["lead.created", "lead.stage_changed", "lead.followup"],
+          "consumes": ["email.requires_action", "task.completed"]
+        }
+      },
+      "notification": {
+        "id": "notification-skill",
+        "name": "Notifications",
+        "description": "Send alerts via Slack, Discord, Email, SMS",
+        "script": "skills/notification/index.js",
+        "enabled": true,
+        "dependencies": ["task", "calendar", "email", "crm"],
+        "triggers": ["manual", "schedule"],
+        "events": {
+          "emits": ["notification.sent"],
+          "consumes": ["task.overdue", "event.reminder", "lead.followup"]
+        }
+      }
+    },
+    "integrations": {
+      "gmail": {
+        "provider": "google",
+        "auth": "oauth2",
+        "scopes": [
+          "https://www.googleapis.com/auth/gmail.readonly",
+          "https://www.googleapis.com/auth/gmail.send",
+          "https://www.googleapis.com/auth/gmail.labels"
+        ],
+        "status": "not_configured"
+      },
+      "googleCalendar": {
+        "provider": "google",
+        "auth": "oauth2",
+        "scopes": [
+          "https://www.googleapis.com/auth/calendar",
+          "https://www.googleapis.com/auth/calendar.events"
+        ],
+        "status": "not_configured"
+      },
+      "outlook": {
+        "provider": "microsoft",
+        "auth": "oauth2",
+        "scopes": [
+          "https://graph.microsoft.com/Mail.ReadWrite",
+          "https://graph.microsoft.com/Calendars.ReadWrite"
+        ],
+        "status": "not_configured"
+      },
+      "notion": {
+        "provider": "notion",
+        "auth": "api_key",
+        "status": "not_configured"
+      },
+      "slack": {
+        "provider": "slack",
+        "auth": "oauth2",
+        "scopes": ["chat:write", "channels:read"],
+        "status": "not_configured"
+      }
+    },
+    "eventBus": {
+      "enabled": true,
+      "maxListeners": 100,
+      "maxQueue": 1000
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "pulse-admin",
+  "version": "1.0.0",
+  "description": "Pulse Admin - AI Admin Assistant with skill orchestration",
+  "main": "pulse-orchestrator.js",
+  "scripts": {
+    "start": "node pulse-orchestrator.js",
+    "test": "node pulse-orchestrator.js status",
+    "auth": "node skills/calendar/oauth/oauth-server.js"
+  },
+  "keywords": [
+    "admin",
+    "assistant",
+    "skills",
+    "oauth",
+    "gmail",
+    "calendar"
+  ],
+  "author": "User",
+  "license": "MIT",
+  "dependencies": {
+    "googleapis": "^130.0.0",
+    "open": "^10.2.0"
+  }
+}

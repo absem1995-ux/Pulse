@@ -1,0 +1,24 @@
+{
+  "ownerId": "user",
+  "slug": "pulse-admin",
+  "version": "1.0.0",
+  "name": "Pulse Admin — AI Admin Assistant",
+  "description": "Autonomous admin assistant for task management, calendar, email, notes, and CRM.",
+  "createdAt": 1739980800000,
+  "updatedAt": 1739980800000,
+  "status": "development",
+  "core_functions": [
+    "TASK - Create, track, and complete tasks with AI prioritization",
+    "CALENDAR - Schedule events and manage meetings",
+    "EMAIL - Triage and categorize emails, draft responses",
+    "NOTES - Meeting notes and document storage",
+    "CRM - Track leads through pipeline stages"
+  ],
+  "features": {
+    "tasks": true,
+    "calendar": true,
+    "email": true,
+    "notes": true,
+    "crm": true
+  }
+}

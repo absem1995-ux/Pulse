@@ -1,0 +1,51 @@
+{
+  "user": {
+    "name": "Your Name",
+    "email": "your@email.com",
+    "timezone": "UTC"
+  },
+  "openai": {
+    "apiKey": "${OPENAI_API_KEY}",
+    "model": "gpt-4o-mini"
+  },
+  "features": {
+    "tasks": true,
+    "calendar": true,
+    "email": true,
+    "notes": true,
+    "crm": true,
+    "notifications": true
+  },
+  "taskSettings": {
+    "defaultPriority": "medium",
+    "autoCategorize": true,
+    "categories": ["work", "personal", "admin", "sales", "planning"],
+    "overdueAlertHours": 24
+  },
+  "calendarSettings": {
+    "defaultDuration": 30,
+    "reminderMinutes": 15,
+    "workingHours": {
+      "start": "09:00",
+      "end": "18:00"
+    }
+  },
+  "emailSettings": {
+    "provider": "gmail",
+    "autoTriage": true,
+    "aiDraft": true,
+    "categories": ["urgent", "important", "newsletter", "promotional", "social"]
+  },
+  "crmSettings": {
+    "stages": ["new", "contacted", "qualified", "proposal", "won", "lost"],
+    "defaultStage": "new"
+  },
+  "notifications": {
+    "channels": ["console"],
+    "quietHours": {
+      "enabled": false,
+      "start": "22:00",
+      "end": "08:00"
+    }
+  }
+}
